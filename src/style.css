@@ -1,0 +1,66 @@
+/*
+ * 簡報專用的樣式。
+ * 顏色、字體、.card／.chip／notch 都來自 theme/main.css（從產品 repo 複製，不要直接改）。
+ */
+@import "./theme/main.css";
+
+/* 字體放在專案裡，離線也能用；中文不放（檔案太大），退回系統的蘋方、微軟正黑體 */
+@font-face {
+  font-family: "Jersey 15";
+  font-weight: 400;
+  font-display: block;
+  src: url("./fonts/jersey-15.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Silkscreen";
+  font-weight: 400;
+  font-display: block;
+  src: url("./fonts/silkscreen-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Silkscreen";
+  font-weight: 700;
+  font-display: block;
+  src: url("./fonts/silkscreen-700.woff2") format("woff2");
+}
+
+@layer components {
+  /* 按鈕：照產品 repo 的 AppButton.vue */
+  .btn {
+    @apply notch inline-flex items-center justify-center gap-1.5 border-[3px] border-forest-deep px-4 pt-2 pb-2.5 text-[15px] font-black whitespace-nowrap transition active:translate-y-px
+      disabled:cursor-not-allowed disabled:opacity-45 disabled:active:translate-y-0;
+  }
+  .btn-primary {
+    @apply bg-coin text-ink hover:bg-[#f7cf4a];
+    box-shadow: inset 0 -4px 0 var(--color-coin-deep);
+  }
+  .btn-secondary {
+    @apply bg-paper text-ink hover:bg-mint;
+    box-shadow: inset 0 -4px 0 var(--color-dash);
+  }
+  .btn-soft {
+    @apply bg-mint text-forest hover:bg-sprout-hi;
+    box-shadow: inset 0 -4px 0 var(--color-mint-line);
+  }
+  .btn-danger {
+    @apply bg-tomato text-paper hover:bg-[#dc4a3d];
+    box-shadow: inset 0 -4px 0 #9e2a20;
+  }
+
+  /* 小標籤：照產品 repo 的 AppBadge.vue */
+  .badge {
+    @apply inline-flex items-center border-2 px-1.5 py-px text-xs font-black whitespace-nowrap;
+  }
+  .badge-gray {
+    @apply border-slate-300 bg-slate-100 text-slate-700;
+  }
+  .badge-green {
+    @apply border-moss bg-mint text-forest;
+  }
+  .badge-amber {
+    @apply border-coin-deep bg-coin-soft text-amber-800;
+  }
+  .badge-red {
+    @apply border-tomato bg-tomato text-paper;
+  }
+}
