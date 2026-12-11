@@ -5,52 +5,170 @@
  * SLIDES：頁面，照順序就是播放順序。每頁可以寫：
  *   section  屬於哪個段落，要和 SECTIONS 裡的名稱一樣（必填）
  *   title    頁面標題（必填）
+ *   github   GitHub 帳號，標題左邊會放這個人的頭像
  *   items    逐條出現的內容，每按一次「下一步」多顯示一條
  *   body     標題下面的其他內容，寫 HTML
  *   full     整頁自己排版，寫 HTML；寫了就不顯示段落、標題、items 和 body
  */
-import { COVER } from './cover.js'
+import { COVER, demo } from './cover.js'
+import { devFeatures, difficulties, difficulty } from './dev.js'
+import { features, problems } from './product.js'
+import { team } from './team.js'
+import { techStack } from './tech.js'
 
-export const SECTIONS = ['開場', 'Demo', '技術', '組員', '結尾']
+// 正式機
+const SITE = 'https://money-mate-tan.vercel.app'
+
+export const SECTIONS = ['開場', '技術流程', '前端 Demo', '後端開發', '結尾']
 
 export const SLIDES = [
   // ---------- 開場 ----------
   { section: '開場', title: '封面', full: COVER },
   {
     section: '開場',
-    title: '為什麼需要它',
-    items: ['記帳三天就放棄', '財務資料分散', '容易忘記繳費', '財富自由感覺太遠'],
+    title: '組員與分工',
+    // name 是 Discord ID；github 是 GitHub 帳號，頭像用 src/avatars/ 裡同名的圖
+    body: team([
+      { name: 'ya_meow', github: 'Mingx1994x', role: 'PM＋前端', work: ['進度與驗收', '首頁、問卷', '目標頁'] },
+      { name: 'GianniW', github: 'Gianni1203', role: '前端', work: ['登入、帳戶、記帳', '帳單、貸款畫面', '共用元件'] },
+      { name: 'Jason', github: 'Jasongood1', role: '後端・帳務核心', work: ['帳戶、分類、交易', 'Dashboard API', '交易列表頁'] },
+      { name: 'shinn', github: 'py-www', role: '資料庫＋後端', work: ['資料表、示範資料', '登入、問卷、目標', '財富自由年齡'] },
+      { name: 'Aidd', github: 'aiddchen', role: '後端・平台', work: ['後端骨架、CI', '後端部署', '貸款、帳單'] },
+    ]),
   },
-  { section: '開場', title: '設計原則' },
-
-  // ---------- Demo ----------
   {
-    section: 'Demo',
-    title: '30 秒問卷',
-    body: `
-      <label class="block max-w-sm">
-        <span class="mb-2 block text-xl font-black">每月花費</span>
-        <input type="number" inputmode="numeric" min="0" class="field-input" placeholder="例如 30000">
-      </label>`,
+    section: '開場',
+    title: '我們想解決的難點',
+    // icon 可用的名稱見 style-guide.html
+    body: problems([
+      { icon: 'hourglass', problem: '記帳步驟過於繁瑣，容易漏記，最後就放棄', answer: '快速記帳：填金額、點分類就存好' },
+      { icon: 'wallet', problem: '財務資料分散在不同帳戶、App 和表格', answer: '現金、銀行、投資、信用卡，一頁看到合計' },
+      { icon: 'clock', problem: '帳單、貸款分開管理，容易忘記繳費', answer: '首頁提醒逾期和 14 天內到期的帳單' },
+    ]),
   },
-  { section: 'Demo', title: '每天怎麼用' },
-  { section: 'Demo', title: '懶人友善的小設計' },
+  {
+    section: '開場',
+    title: '我們對產品的想像與規劃',
+    body: features({
+      lead: '不要求使用者更自律，而是讓系統更好用',
+      list: [
+        { icon: 'castle', name: '財富自由試算', text: '照現在的存錢速度，<br>算出幾歲可以財富自由' },
+        { icon: 'flag', name: '目標里程碑', text: '大目標拆成一站一站，<br>只看下一站還差多少' },
+        { icon: 'bank', name: '貸款還款試算', text: '算出每月該還多少，<br>以及預估總利息' },
+        { icon: 'receipt', name: '帳單與資金提醒', text: '繳費自動記帳，<br>14 天內的錢夠不夠付' },
+      ],
+      note: '試算結果為估計，非投資建議',
+    }),
+  },
 
-  // ---------- 技術 ----------
-  { section: '技術', title: '架構圖' },
-  { section: '技術', title: '資料表' },
-  { section: '技術', title: '計算規則' },
-  { section: '技術', title: '測試' },
+  // ---------- 技術流程 ----------
+  {
+    section: '技術流程',
+    title: '使用的技術',
+    body: techStack([
+      { icon: 'tv', label: '前端', items: ['Nuxt 4 + TypeScript', 'Tailwind CSS 4', 'Chart.js'] },
+      { icon: 'box', label: '後端', items: ['NestJS 12 + TypeScript', 'JWT', 'Swagger'] },
+      { icon: 'chest', label: '資料庫', items: ['PostgreSQL 16', 'Prisma 7'] },
+      { icon: 'check', label: '測試', items: ['Vitest', 'Supertest', 'Playwright', 'GitHub Actions'] },
+      { icon: 'flag', label: '部署', items: ['Vercel', 'Render', 'Supabase', 'Docker'] },
+    ]),
+  },
 
-  // ---------- 組員 ----------
-  { section: '組員', title: '組員 A' },
-  { section: '組員', title: '組員 B' },
-  { section: '組員', title: '組員 C' },
-  { section: '組員', title: '組員 D' },
-  { section: '組員', title: '組員 E' },
+  // ---------- 前端 Demo ----------
+  { section: '前端 Demo', title: '前端 Demo', full: demo(SITE) },
+
+  // ---------- 後端開發（C、D、E）----------
+  // 每人先講開發的功能（按鈕連到網站對應的頁面），再講遇到的難點
+  {
+    section: '後端開發',
+    title: 'Jason：開發的功能',
+    github: 'Jasongood1',
+    body: devFeatures([
+      { name: '帳戶', text: '只存初始餘額，餘額由交易即時算；<br>全站共用同一套計算', link: ['帳戶頁', `${SITE}/accounts`] },
+      { name: '記帳與交易', text: '收入、支出、轉帳；<br>繳卡費算轉帳，不會重複算支出', link: ['交易頁', `${SITE}/transactions`] },
+      { name: '總覽：使用者提醒', text: '一打開總覽，<br>就看到現在最要緊的一件事', link: ['總覽', SITE] },
+      { name: '總覽：月收支趨勢', text: '算出最近 6 個月，<br>每個月的收入和支出與相關報表', link: ['總覽', SITE] },
+    ]),
+  },
+  {
+    section: '後端開發',
+    title: 'Jason：遇到的難點',
+    github: 'Jasongood1',
+    body: difficulty([
+      { tag: '困難', title: '停用帳戶和繳費同時發生', text: '停用時讀到餘額是 0，支出才寫進去：帳戶停用了，餘額卻是 −100' },
+      { tag: '解決', title: '用資料庫的鎖，讓兩邊排隊', text: '先到的先做，後到的重新檢查，不符合條件就擋下' },
+      { tag: '驗證', title: '故意拿掉鎖，測試必須失敗', text: '7 種會改到餘額的操作，每種都和停用同時送 20 次' },
+    ]),
+  },
+  {
+    section: '後端開發',
+    title: 'shinn：開發的功能',
+    github: 'py-www',
+    body: devFeatures([
+      { name: '資料庫', text: '設計 7 張資料表；<br>用別人的帳戶記帳，資料庫會直接擋下' },
+      { name: '登入', text: '登入後只看得到自己的資料；<br>密碼錯 5 次就鎖住，防止一直猜密碼' },
+      { name: '新手問卷', text: '2 題算出財富自由目標；<br>填了存款，就直接建好第一個帳戶' },
+      { name: '財富自由目標', text: '大目標拆成里程碑，<br>算出幾歲可以財富自由', link: ['目標頁', `${SITE}/goal`] },
+    ]),
+  },
+  {
+    section: '後端開發',
+    title: 'shinn：遇到的難點',
+    github: 'py-www',
+    body: difficulties([
+      {
+        name: '台灣時間',
+        steps: [
+          { tag: '困難', title: '台灣的「今天」和伺服器的不一樣', text: '台灣早上 7 點，伺服器還以為是昨天，<br>今天到期的帳單就會算錯一天' },
+          { tag: '解決', title: '「今天」只從同一個地方拿', text: '整個後端共用一個時間服務，<br>拿到的一定是台灣的今天' },
+          { tag: '驗證', title: '寫一個測試，檢查全部程式碼', text: '有人直接拿系統時間，<br>測試就會失敗' },
+        ],
+      },
+      {
+        name: '登入鎖定',
+        steps: [
+          { tag: '困難', title: '同時送 10 次，就能繞過登入鎖定', text: '一次一次試都正常，<br>同時送 10 次錯的密碼，有 9 次沒被擋' },
+          { tag: '解決', title: '先記失敗，再比對密碼', text: '原本比對完才記一次失敗，<br>同時進來的請求就從這個空檔溜過去' },
+          { tag: '驗證', title: '加一個同時送 10 次的測試', text: '一次只送一個請求的測試，<br>抓不到這種問題' },
+        ],
+      },
+    ]),
+  },
+  {
+    section: '後端開發',
+    title: 'Aidd：開發的功能',
+    github: 'aiddchen',
+    body: devFeatures([
+      { name: '貸款', text: '填金額、利率、結清日，<br>自動算出月付和總利息', link: ['貸款頁', `${SITE}/loans`] },
+      { name: '帳單', text: '按一次繳費，自動記一筆支出，<br>並產生下一期', link: ['帳單頁', `${SITE}/bills`] },
+      { name: '後端骨架', text: '統一的錯誤格式、API 文件；<br>每個請求都有編號，出錯查得到', link: ['API 文件', 'https://moneymate-sclr.onrender.com/api/docs'] },
+      { name: '自動檢查與部署', text: 'PR 自動跑測試，沒通過不能合併；<br>合併之後自動部署', link: ['檢查紀錄', 'https://github.com/Mingx1994x/MoneyMate/actions'] },
+    ]),
+  },
+  {
+    section: '後端開發',
+    title: 'Aidd：遇到的難點',
+    github: 'aiddchen',
+    body: difficulties([
+      {
+        name: '重複繳費',
+        steps: [
+          { tag: '困難', title: '同時按兩次繳費，會扣兩次錢？', text: '兩個請求都看到「還沒繳」，<br>就會重複扣款，多出一張下一期' },
+          { tag: '解決', title: '鎖住帳單，讓請求排隊', text: '後到的重新讀一次，<br>發現已經繳過就擋下' },
+          { tag: '驗證', title: '同時送兩個請求，跑 20 次', text: '每次都只成功一個，<br>只有一筆支出' },
+        ],
+      },
+      {
+        name: '貸款月付',
+        steps: [
+          { tag: '困難', title: '照規格做，使用者反而更麻煩', text: '規格要求修改貸款就重算月付，<br>每月更新餘額，自己改的月付會被蓋掉' },
+          { tag: '解決', title: '只有新增時自動算，修改不動月付', text: '想用新的金額，<br>再自己按「套用建議值」' },
+          { tag: '驗證', title: '用真實的使用情境走一遍', text: '再寫成測試：改餘額、利率、結清日，<br>月付都不會變' },
+        ],
+      },
+    ]),
+  },
 
   // ---------- 結尾 ----------
-  { section: '結尾', title: 'AI 協作' },
-  { section: '結尾', title: '如果再多一週' },
-  { section: '結尾', title: 'Q&A' },
+  { section: '結尾', title: 'AI 協作與其他' },
 ]

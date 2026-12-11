@@ -28,11 +28,16 @@ Money Mate 成果發表（2026/12/18）用的互動式簡報。發表時邊講�
 │   ├── pixel-icon.js   # 把像素圖示畫成 SVG
 │   ├── style.css       # import theme/main.css，再加簡報專用的樣式
 │   ├── slides.js       # 每頁的文字和講者備註（組員主要改這裡）
-│   ├── cover.js        # 封面
+│   ├── cover.js        # 封面、Demo 頁
+│   ├── team.js         # 組員卡片
+│   ├── product.js      # 產品的難點、功能卡片
+│   ├── tech.js         # 使用的技術
+│   ├── dev.js          # 開發的功能、遇到的難點
 │   ├── widgets.js      # 互動小工具
 │   ├── theme/          # 從產品 repo 複製的檔案，不要改
 │   │   ├── main.css
 │   │   └── pixel-sprites.ts
+│   ├── avatars/        # 組員的 GitHub 頭像，檔名是 GitHub 帳號
 │   └── fonts/          # Jersey 15、Silkscreen 的 woff2
 └── dist/index.html     # build 後的單一檔案，現場雙擊打開
 ```

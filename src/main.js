@@ -2,6 +2,7 @@ import './style.css'
 import { createDeck } from './deck.js'
 import { pixelIcon } from './pixel-icon.js'
 import { SECTIONS, SLIDES } from './slides.js'
+import { avatar } from './team.js'
 
 const IDLE_MS = 2500 // 滑鼠停住多久後，翻頁按鈕淡出
 
@@ -31,7 +32,10 @@ const slideBody = (s) => `
   <div class="flex h-full flex-col justify-center gap-8 px-10 lg:px-[10vw]">
     <div>
       <p class="mb-4 inline-block bg-coin px-3 py-1 text-lg font-black">${s.section}</p>
-      <h1 class="text-5xl leading-tight font-black tracking-wider lg:text-7xl">${s.title}</h1>
+      <div class="flex items-center gap-6">
+        ${s.github ? avatar(s.github, 'h-16 w-16 lg:h-22 lg:w-22') : ''}
+        <h1 class="text-5xl leading-tight font-black tracking-wider lg:text-7xl">${s.title}</h1>
+      </div>
     </div>
     ${s.items ? `<ul class="space-y-5">${s.items.map((item) => `
       <li data-item class="flex items-center gap-4 text-2xl font-black lg:text-4xl">${pixelIcon('coin', { size: 36 })}<span>${item}</span></li>`).join('')}</ul>` : ''}
@@ -57,7 +61,7 @@ function station(name, i, current) {
   const line = state === 'ahead' ? 'bg-[repeating-linear-gradient(90deg,var(--color-dash)_0_6px,transparent_6px_10px)]' : 'bg-moss'
   return `
   <li class="flex items-center ${i > 0 ? 'flex-1' : ''}">
-    ${i > 0 ? `<span class="mx-2 h-1.5 flex-1 lg:mx-3 ${line}" aria-hidden="true"></span>` : ''}
+    ${i > 0 ? `<span class="mx-2 h-1.5 flex-1 lg:mx-1 xl:mx-3 ${line}" aria-hidden="true"></span>` : ''}
     <button type="button" data-goto="${firstPageOf(name)}" ${state === 'current' ? 'aria-current="step"' : ''} class="flex cursor-pointer flex-col items-center gap-1 md:flex-row md:gap-3">
       <span class="flex h-11 w-11 shrink-0 items-center justify-center border-[3px] lg:h-14 lg:w-14 ${style.box}" data-icon="${icon}">${pixelIcon(icon, { size: icon === 'lock' ? 18 : 26 })}</span>
       <span class="flex flex-col items-center gap-0.5 whitespace-nowrap md:items-start">
