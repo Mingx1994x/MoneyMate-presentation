@@ -1,34 +1,182 @@
 import './style.css'
+import { createDeck } from './deck.js'
 import { pixelIcon } from './pixel-icon.js'
+import { SECTIONS, SLIDES } from './slides.js'
 
-// 背景漂浮的像素道具（裝飾），位置照網站登入頁的 layouts/auth.vue
-const FLOATS = [
-  ['coin', 96, 'top-[12%] left-[12%]'],
-  ['sparkle', 28, 'top-[8%] left-[30%] [animation-delay:-2s]'],
-  ['gemSky', 77, 'top-[66%] left-[22%] [animation-delay:-5s]'],
-  ['gemGreen', 55, 'top-[80%] left-[8%] [animation-delay:-7s]'],
-  ['sparkle', 42, 'top-[10%] right-[24%] [animation-delay:-4s]'],
-  ['coin', 72, 'top-[18%] right-[12%] [animation-delay:-1s]'],
-  ['heart', 54, 'top-[68%] right-[12%] [animation-delay:-6s]'],
-  ['gemRed', 44, 'top-[82%] right-[26%] [animation-delay:-3s]'],
-]
+const IDLE_MS = 2500 // 滑鼠停住多久後，翻頁按鈕淡出
 
-document.querySelector('#app').innerHTML = `
-<section class="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 py-16">
-  <div class="pointer-events-none absolute inset-0 opacity-70" aria-hidden="true">
-    ${FLOATS.map(([name, size, pos]) => pixelIcon(name, { size, className: `absolute animate-float ${pos}` })).join('')}
-  </div>
+const stage = document.querySelector('#stage')
+const footer = document.querySelector('#footer')
+const progress = document.querySelector('#progress')
+const pageNumber = document.querySelector('#page-number')
+const prevButton = document.querySelector('#prev')
+const nextButton = document.querySelector('#next')
+const overview = document.querySelector('#overview')
 
-  <div class="relative flex flex-col items-center gap-8 text-center">
-    <div class="flex flex-col items-center gap-5 md:flex-row md:gap-7">
-      ${pixelIcon('logo', { size: 120 })}
-      <h1 class="font-logo text-4xl font-bold tracking-wider text-ink uppercase [text-shadow:4px_4px_0_var(--color-sprout)] sm:text-6xl lg:text-8xl">MoneyMate</h1>
+// ---------- 檢查 slides.js ----------
+// 段落名稱打錯時直接顯示在畫面上，不然組員只會看到一片空白
+const unknown = SLIDES.find((s) => !SECTIONS.includes(s.section))
+const empty = SECTIONS.find((name) => !SLIDES.some((s) => s.section === name))
+const problem = unknown
+  ? `「${unknown.title}」這頁的段落「${unknown.section}」不在 SECTIONS 裡`
+  : empty && `段落「${empty}」沒有任何頁面`
+if (problem) {
+  document.body.innerHTML = `<p class="card card-red m-10 p-6 text-xl font-black">src/slides.js 有錯：${problem}</p>`
+  throw new Error(problem)
+}
+
+// ---------- 頁面 ----------
+// 一次畫好全部頁面，翻頁只切換顯示，輸入框和小工具的狀態才不會因為翻頁消失
+const slideBody = (s) => `
+  <div class="flex h-full flex-col justify-center gap-8 px-10 lg:px-[10vw]">
+    <div>
+      <p class="mb-4 inline-block bg-coin px-3 py-1 text-lg font-black">${s.section}</p>
+      <h1 class="text-5xl leading-tight font-black tracking-wider lg:text-7xl">${s.title}</h1>
     </div>
-    <p class="text-xl font-black text-ink-soft lg:text-3xl">記帳、繳帳單，一站一站走到財富自由</p>
-    <p class="card card-dark flex items-center gap-4 px-7 py-4">
-      <span class="text-xl font-black lg:text-2xl">成果發表</span>
-      <span class="font-pixel text-3xl leading-none text-coin lg:text-4xl">2026/12/18</span>
-    </p>
-  </div>
-</section>
-`
+    ${s.items ? `<ul class="space-y-5">${s.items.map((item) => `
+      <li data-item class="flex items-center gap-4 text-2xl font-black lg:text-4xl">${pixelIcon('coin', { size: 36 })}<span>${item}</span></li>`).join('')}</ul>` : ''}
+    ${s.body ?? ''}
+  </div>`
+
+stage.innerHTML = SLIDES.map((s) => `<section class="absolute inset-0" hidden>${s.full ?? slideBody(s)}</section>`).join('')
+const slides = [...stage.children]
+const itemsOf = slides.map((el) => [...el.querySelectorAll('[data-item]')])
+
+// ---------- 里程碑進度條（樣式照網站目標頁 goal.vue）----------
+const firstPageOf = (section) => SLIDES.findIndex((s) => s.section === section)
+const STATION = {
+  passed: { box: 'border-forest-deep bg-sprout text-forest-deep', tag: 'text-moss', name: 'text-ink' },
+  current: { box: 'border-coin-deep bg-coin-soft text-coin-deep', tag: 'bg-forest-deep px-1.5 text-on-dark', name: 'text-ink' },
+  ahead: { box: 'border-dash bg-[#e6ece7] text-ink-mute', tag: 'text-ink-mute', name: 'text-ink-mute' },
+}
+
+function station(name, i, current) {
+  const state = i < current ? 'passed' : i === current ? 'current' : 'ahead'
+  const icon = i === SECTIONS.length - 1 ? 'castle' : { passed: 'flag', current: 'coin', ahead: 'lock' }[state]
+  const style = STATION[state]
+  const line = state === 'ahead' ? 'bg-[repeating-linear-gradient(90deg,var(--color-dash)_0_6px,transparent_6px_10px)]' : 'bg-moss'
+  return `
+  <li class="flex items-center ${i > 0 ? 'flex-1' : ''}">
+    ${i > 0 ? `<span class="mx-2 h-1.5 flex-1 lg:mx-3 ${line}" aria-hidden="true"></span>` : ''}
+    <button type="button" data-goto="${firstPageOf(name)}" ${state === 'current' ? 'aria-current="step"' : ''} class="flex cursor-pointer flex-col items-center gap-1 md:flex-row md:gap-3">
+      <span class="flex h-11 w-11 shrink-0 items-center justify-center border-[3px] lg:h-14 lg:w-14 ${style.box}" data-icon="${icon}">${pixelIcon(icon, { size: icon === 'lock' ? 18 : 26 })}</span>
+      <span class="flex flex-col items-center gap-0.5 whitespace-nowrap md:items-start">
+        <span class="text-xs font-black ${style.tag}">${state === 'current' ? '目前' : `第 ${i + 1} 站`}</span>
+        <span class="text-sm leading-tight font-black lg:text-lg ${style.name}">${name}</span>
+      </span>
+    </button>
+  </li>`
+}
+
+function renderProgress(current) {
+  progress.innerHTML = `<ol class="flex items-center">${SECTIONS.map((name, i) => station(name, i, current)).join('')}</ol>`
+}
+
+// ---------- 總覽 ----------
+function setOverview(open) {
+  overview.hidden = !open
+  stage.inert = open
+  footer.inert = open
+  if (!open) return
+  overview.innerHTML = `
+    <p class="mb-5 flex items-baseline gap-4 text-on-dark"><span class="text-3xl font-black">總覽</span><span class="text-sm font-bold text-on-dark-soft">點一頁跳過去，按 Esc 關閉</span></p>
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">${SLIDES.map((s, i) => `
+      <button type="button" data-goto="${i}" ${i === deck.index ? 'aria-current="page"' : ''} class="card ${i === deck.index ? 'card-coin' : ''} flex aspect-video cursor-pointer flex-col justify-between p-4 text-left hover:[--card-bg:var(--color-mint)]">
+        <span class="flex items-center justify-between text-xs font-black text-ink-soft">${s.section}<span class="font-pixel text-xl leading-none font-normal">${i + 1}</span></span>
+        <span class="text-lg leading-tight font-black">${s.title}</span>
+      </button>`).join('')}</div>`
+  overview.querySelector('[aria-current]').scrollIntoView({ block: 'nearest' })
+}
+
+// ---------- 翻頁 ----------
+const deck = createDeck(itemsOf.map((items) => items.length), render)
+const ACTIONS = {
+  next: deck.next,
+  prev: deck.prev,
+  first: () => deck.goTo(0),
+  last: () => deck.goTo(SLIDES.length - 1),
+}
+
+function render() {
+  const { index, step } = deck
+  slides.forEach((el, i) => (el.hidden = i !== index))
+  itemsOf[index].forEach((el, i) => el.classList.toggle('invisible', i >= step))
+  pageNumber.textContent = `${index + 1} / ${SLIDES.length}`
+  prevButton.disabled = !deck.canPrev
+  nextButton.disabled = !deck.canNext
+  renderProgress(SECTIONS.indexOf(SLIDES[index].section))
+
+  // 網址記住頁碼；用 replaceState 才不會每翻一頁就多一筆瀏覽紀錄
+  const hash = `#${index + 1}`
+  if (location.hash !== hash) history.replaceState(null, '', hash)
+}
+
+function goToHash() {
+  const page = Number(location.hash.slice(1))
+  deck.goTo(Number.isInteger(page) ? page - 1 : 0)
+}
+window.addEventListener('hashchange', goToHash)
+goToHash()
+
+// ---------- 按鍵（簡報筆送的是 PageUp／PageDown）----------
+const KEYS = {
+  ArrowRight: 'next',
+  ArrowDown: 'next',
+  ' ': 'next',
+  PageDown: 'next',
+  ArrowLeft: 'prev',
+  ArrowUp: 'prev',
+  PageUp: 'prev',
+  Home: 'first',
+  End: 'last',
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return // 瀏覽器快速鍵，例如 Alt＋← 上一頁
+  const focused = document.activeElement
+  if (focused.matches('input, textarea, select') || focused.isContentEditable) return
+
+  if (e.key === 'Escape') {
+    if (!e.repeat) setOverview(overview.hidden)
+    return
+  }
+  if (!overview.hidden) return
+  if (e.key === ' ' && focused.matches('button, a')) return // 用 Tab 選到按鈕時，空白鍵留給那顆按鈕
+
+  const action = KEYS[e.key]
+  if (!action) return
+  e.preventDefault()
+  ACTIONS[action]()
+})
+
+// ---------- 畫面按鈕 ----------
+document.addEventListener('click', (e) => {
+  const button = e.target.closest('button')
+  if (!button) return
+  button.blur() // 焦點留在按鈕上的話，按空白鍵會再觸發一次
+  const { action, goto } = button.dataset
+  if (action) ACTIONS[action]()
+  if (goto) {
+    setOverview(false)
+    deck.goTo(Number(goto))
+  }
+})
+
+// 滑鼠停住一陣子後，翻頁按鈕淡出（style.css 的 .pager）
+let idleTimer
+function wake() {
+  delete document.body.dataset.idle
+  clearTimeout(idleTimer)
+  idleTimer = setTimeout(() => (document.body.dataset.idle = ''), IDLE_MS)
+}
+let mouseX
+let mouseY
+document.addEventListener('pointermove', (e) => {
+  // 畫面變動時瀏覽器可能補送一次座標不變的 pointermove，不算移動，不然用簡報筆翻頁時按鈕會跳出來
+  if (e.screenX === mouseX && e.screenY === mouseY) return
+  mouseX = e.screenX
+  mouseY = e.screenY
+  wake()
+})
+document.addEventListener('pointerdown', wake)
+wake()

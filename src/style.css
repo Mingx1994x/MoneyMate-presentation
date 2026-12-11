@@ -25,6 +25,14 @@
 }
 
 @layer components {
+  /* 翻頁按鈕：滑鼠停住一陣子（main.js 在 body 加 data-idle）就淡出，不干擾投影畫面 */
+  .pager {
+    @apply transition-opacity duration-300;
+  }
+  body[data-idle] .pager:not(:focus-within) {
+    opacity: 0;
+  }
+
   /* 按鈕：照產品 repo 的 AppButton.vue */
   .btn {
     @apply notch inline-flex items-center justify-center gap-1.5 border-[3px] border-forest-deep px-4 pt-2 pb-2.5 text-[15px] font-black whitespace-nowrap transition active:translate-y-px

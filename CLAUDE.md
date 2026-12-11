@@ -22,11 +22,13 @@ Money Mate 成果發表（2026/12/18）用的互動式簡報。發表時邊講�
 ├── index.html          # 外框：翻頁、講者備註
 ├── style-guide.html    # 風格樣本（顏色、像素框、按鈕、圖示），只在 npm run dev 看得到
 ├── src/
-│   ├── main.js         # 進入點
+│   ├── main.js         # 進入點：畫面、按鍵、進度條、總覽
+│   ├── deck.js         # 翻頁的狀態（第幾頁、第幾條）
 │   ├── style-guide.js  # 風格樣本的內容
 │   ├── pixel-icon.js   # 把像素圖示畫成 SVG
 │   ├── style.css       # import theme/main.css，再加簡報專用的樣式
 │   ├── slides.js       # 每頁的文字和講者備註（組員主要改這裡）
+│   ├── cover.js        # 封面
 │   ├── widgets.js      # 互動小工具
 │   ├── theme/          # 從產品 repo 複製的檔案，不要改
 │   │   ├── main.css

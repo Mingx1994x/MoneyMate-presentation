@@ -7,8 +7,25 @@
     <meta name="theme-color" content="#13402b" />
     <title>Money Mate 成果發表</title>
   </head>
-  <body>
-    <main id="app"></main>
+  <body class="flex h-svh flex-col overflow-hidden">
+    <!-- 頁面（src/slides.js 的每一頁） -->
+    <main id="stage" class="relative min-h-0 flex-1"></main>
+
+    <footer id="footer" class="flex flex-col-reverse gap-3 px-6 pt-3 pb-5 lg:flex-row lg:items-center lg:gap-10 lg:px-10">
+      <!-- 里程碑進度條 -->
+      <nav id="progress" class="min-w-0 flex-1" aria-label="簡報段落"></nav>
+
+      <!-- 翻頁按鈕 -->
+      <div class="pager flex items-center gap-2 self-end lg:self-auto">
+        <button id="prev" type="button" data-action="prev" class="chip chip-off disabled:opacity-40" aria-label="上一步">◀</button>
+        <span id="page-number" class="card min-w-28 px-4 py-2 text-center font-pixel text-2xl leading-none"></span>
+        <button id="next" type="button" data-action="next" class="chip chip-off disabled:opacity-40" aria-label="下一步">▶</button>
+      </div>
+    </footer>
+
+    <!-- 總覽（Esc 開關） -->
+    <div id="overview" class="fixed inset-0 z-50 overflow-auto bg-forest p-6 lg:p-10" hidden></div>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
