@@ -1,6 +1,5 @@
 import './style.css'
-import { pixelIcon } from './pixel-icon.js'
-import { PIXEL_SPRITES } from './theme/pixel-sprites.ts'
+import { SPRITES, pixelIcon } from './pixel-icon.js'
 
 // 要寫完整的 class 名稱，Tailwind 才掃得到
 const COLORS = ['bg-forest', 'bg-forest-deep', 'bg-moss', 'bg-sprout', 'bg-mint', 'bg-coin', 'bg-coin-deep', 'bg-coin-soft', 'bg-tomato', 'bg-tomato-soft', 'bg-sky', 'bg-parchment', 'bg-paper', 'bg-ink', 'bg-ink-soft', 'bg-ink-mute']
@@ -39,7 +38,7 @@ document.querySelector('#app').innerHTML = `
     <div class="flex flex-wrap gap-3"><span class="chip chip-on">chip-on</span><span class="chip chip-off">chip-off</span></div>
   </div>`)}
 
-  ${section('圖示', `<div class="card grid grid-cols-5 gap-5 p-6 md:grid-cols-10">${Object.keys(PIXEL_SPRITES).map((n) => `
+  ${section('圖示', `<div class="card grid grid-cols-5 gap-5 p-6 md:grid-cols-10">${Object.keys(SPRITES).map((n) => `
     <div class="flex flex-col items-center justify-end gap-2">${pixelIcon(n, { size: 36 })}<span class="text-xs font-bold">${n}</span></div>`).join('')}</div>`)}
 </div>
 `

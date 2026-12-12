@@ -45,6 +45,15 @@ const slideBody = (s) => `
 stage.innerHTML = SLIDES.map((s) => `<section class="absolute inset-0" hidden>${s.full ?? slideBody(s)}</section>`).join('')
 const slides = [...stage.children]
 const itemsOf = slides.map((el) => [...el.querySelectorAll('[data-item]')])
+// 分頁（例如系統架構）：第 n 步只顯示 data-panel 含 n 的內容，data-tab 含 n 的按鈕標成選到。
+// 值可以是好幾步，用空白隔開（例如 data-tab="2 3"）；Modal 也是一個 data-panel（modal.js）。
+// 一頁用逐條內容或分頁其中一種；分頁從第 0 步開始，步數是內容和按鈕裡最大的那個數字（按鈕可以沒有對應的內容）
+const stepsOf = (el, key) => el.dataset[key].split(' ').map(Number)
+const panelsOf = slides.map((el) => [...el.querySelectorAll('[data-panel]')])
+const tabsOf = slides.map((el) => [...el.querySelectorAll('[data-tab]')])
+const stepCounts = slides.map((_, i) =>
+  Math.max(itemsOf[i].length, ...panelsOf[i].flatMap((el) => stepsOf(el, 'panel')), ...tabsOf[i].flatMap((el) => stepsOf(el, 'tab'))),
+)
 
 // ---------- 里程碑進度條（樣式照網站目標頁 goal.vue）----------
 const firstPageOf = (section) => SLIDES.findIndex((s) => s.section === section)
@@ -93,7 +102,7 @@ function setOverview(open) {
 }
 
 // ---------- 翻頁 ----------
-const deck = createDeck(itemsOf.map((items) => items.length), render)
+const deck = createDeck(stepCounts, render)
 const ACTIONS = {
   next: deck.next,
   prev: deck.prev,
@@ -101,10 +110,28 @@ const ACTIONS = {
   last: () => deck.goTo(SLIDES.length - 1),
 }
 
+// ---------- 用按鈕打開的 Modal（modal.js 的 modalTrigger，不佔「下一步」）----------
+let buttonModal = null
+function openModal(el) {
+  buttonModal = el
+  el.classList.remove('invisible')
+}
+function closeModal() {
+  buttonModal?.classList.add('invisible')
+  buttonModal = null
+}
+
 function render() {
   const { index, step } = deck
+  closeModal() // 翻頁時（例如從總覽跳頁）一起關掉
   slides.forEach((el, i) => (el.hidden = i !== index))
   itemsOf[index].forEach((el, i) => el.classList.toggle('invisible', i >= step))
+  panelsOf[index].forEach((el) => el.classList.toggle('invisible', !stepsOf(el, 'panel').includes(step)))
+  tabsOf[index].forEach((el) => {
+    const selected = stepsOf(el, 'tab').includes(step)
+    el.setAttribute('aria-selected', String(selected))
+    if (el.dataset.selectedClass) el.classList.toggle(el.dataset.selectedClass, selected) // 例如 card-coin
+  })
   pageNumber.textContent = `${index + 1} / ${SLIDES.length}`
   prevButton.disabled = !deck.canPrev
   nextButton.disabled = !deck.canNext
@@ -141,7 +168,11 @@ document.addEventListener('keydown', (e) => {
   if (focused.matches('input, textarea, select') || focused.isContentEditable) return
 
   if (e.key === 'Escape') {
-    if (!e.repeat) setOverview(overview.hidden)
+    if (e.repeat) return
+    // 開著 Modal 時先關 Modal（按它的背景），沒有 Modal 才切換總覽
+    const shown = overview.hidden && slides[deck.index].querySelector('[data-modal]:not(.invisible)')
+    if (shown) shown.querySelector('[data-close]').click()
+    else setOverview(overview.hidden)
     return
   }
   if (!overview.hidden) return
@@ -150,7 +181,8 @@ document.addEventListener('keydown', (e) => {
   const action = KEYS[e.key]
   if (!action) return
   e.preventDefault()
-  ACTIONS[action]()
+  if (buttonModal) closeModal() // 開著用按鈕打開的 Modal 時，翻頁鍵只關掉 Modal，不翻頁
+  else ACTIONS[action]()
 })
 
 // ---------- 畫面按鈕 ----------
@@ -158,8 +190,11 @@ document.addEventListener('click', (e) => {
   const button = e.target.closest('button')
   if (!button) return
   button.blur() // 焦點留在按鈕上的話，按空白鍵會再觸發一次
-  const { action, goto } = button.dataset
+  const { action, goto, show, open } = button.dataset
   if (action) ACTIONS[action]()
+  if (show) deck.show(Number(show)) // 分頁按鈕、分頁裡的 Modal：停在這頁，切到第幾步
+  if (open) openModal(document.getElementById(open)) // 用按鈕打開的 Modal
+  if ('dismiss' in button.dataset) closeModal()
   if (goto) {
     setOverview(false)
     deck.goTo(Number(goto))

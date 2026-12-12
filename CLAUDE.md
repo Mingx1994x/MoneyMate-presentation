@@ -26,12 +26,15 @@ Money Mate 成果發表（2026/12/18）用的互動式簡報。發表時邊講�
 │   ├── deck.js         # 翻頁的狀態（第幾頁、第幾條）
 │   ├── style-guide.js  # 風格樣本的內容
 │   ├── pixel-icon.js   # 把像素圖示畫成 SVG
+│   ├── brand-sprites.js # 技術的 Logo（Nuxt、NestJS、GitHub），重畫成像素風
 │   ├── style.css       # import theme/main.css，再加簡報專用的樣式
 │   ├── slides.js       # 每頁的文字和講者備註（組員主要改這裡）
 │   ├── cover.js        # 封面、Demo 頁
 │   ├── team.js         # 組員卡片
 │   ├── product.js      # 產品的難點、功能卡片
-│   ├── tech.js         # 使用的技術
+│   ├── tech.js         # 使用的技術、系統架構
+│   ├── modal.js        # Modal（蓋住整個畫面的視窗）
+│   ├── er.js           # 資料表關聯圖（ER 圖），照產品 repo 的 schema.prisma
 │   ├── dev.js          # 開發的功能、遇到的難點
 │   ├── widgets.js      # 互動小工具
 │   ├── theme/          # 從產品 repo 複製的檔案，不要改
@@ -69,6 +72,7 @@ npm run build     # 產生 dist/index.html
   - 元件：像素框 `.card`、`.card-dark`、`.card-coin`、`.card-mint`、`.card-red`、`.card-orange`，標籤 `.chip`，缺角 `notch`。
 - 簡報專用的樣式（頁面尺寸、翻頁、講者備註、列印）寫在 `src/style.css`。
 - 圖示：import `src/theme/pixel-sprites.ts`，照產品 repo `frontend/app/components/PixelIcon.vue` 的寫法用 JS 畫成 SVG。
+- 技術的 Logo 放在 `src/brand-sprites.js`（`theme/` 不能改），格式和 `pixel-sprites.ts` 相同，一樣用 `pixelIcon()` 畫。以 Simple Icons（CC0）的官方圖形為底稿，縮成 24 格再手工整理，顏色用品牌官方色；畫成 48px 或 72px，每格才會剛好是整數 px。
 
 ## 現場要能離線雙擊打開
 
@@ -83,6 +87,12 @@ npm run build     # 產生 dist/index.html
 ## 內容與互動
 
 - 每頁的文字和講者備註都寫在 `src/slides.js`，組員只改這裡，不用碰版面。
+- 按「下一步」的兩種方式（`main.js`），一頁用其中一種：
+  - 逐條出現：加上 `data-item` 的元素，按一次出現一個，全部出現後才翻頁。
+  - 分頁：第 n 步只顯示 `data-panel` 含 n 的內容，`data-tab` 含 n 的按鈕標成選到（`aria-selected`，再加上 `data-selected-class` 寫的 class）。值可以是好幾步，用空白隔開，例如 `data-tab="2 3"`。按鈕加 `data-show="n"`，點了就切到第 n 步。例如系統架構（`tech.js` 的 `architecture()`）。
+- Modal（`modal.js`）有兩種開法，都可以用按鈕、點背景、Esc 關掉；Esc 在有 Modal 開著時只關 Modal，沒有才切換總覽：
+  - 分頁的一步：打開是某一步，關掉回到另一步，按「下一步」會打開。例如系統架構的資料表關聯。
+  - 用按鈕打開（`modalTrigger`）：不佔「下一步」，開著時按翻頁鍵只會關掉 Modal。例如 shinn「開發的功能」的資料庫卡片。
 - 講者備註的做法待決定（按鍵切換顯示，或另開一個同步翻頁的視窗）。
 - 互動小工具候選（待確認）：問卷 → 目標 → 里程碑、「一句下一步」的判斷順序、財富自由年齡的逐年模擬。
 - 計算一律照 PRD 第十五節，結果要和網站一致。寫之前先對照產品 repo 的 `backend/src/modules/goals/goal-progress.ts`、`backend/src/modules/goals/fire-age.ts`、`backend/src/modules/dashboard/next-step.ts`。驗算案例：40 歲、年支出 60 萬、年儲蓄 60 萬、現在資產 500 萬 → 51 歲（PRD 15.7）。

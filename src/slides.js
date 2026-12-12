@@ -14,7 +14,11 @@ import { COVER, demo } from './cover.js'
 import { devFeatures, difficulties, difficulty } from './dev.js'
 import { features, problems } from './product.js'
 import { team } from './team.js'
-import { techStack } from './tech.js'
+import { erDiagram } from './er.js'
+import { architecture, techStack } from './tech.js'
+
+// 資料表關聯圖的 Modal：系統架構的「後端」和 shinn 的「資料庫」都用這一份
+const ER_MODAL = { title: '資料表關聯', subtitle: '7 張資料表 · 每張業務資料表都有 user_id', body: erDiagram() }
 
 // 正式機
 const SITE = 'https://money-mate-tan.vercel.app'
@@ -66,12 +70,76 @@ export const SLIDES = [
     section: '技術流程',
     title: '使用的技術',
     body: techStack([
-      { icon: 'tv', label: '前端', items: ['Nuxt 4 + TypeScript', 'Tailwind CSS 4', 'Chart.js'] },
-      { icon: 'box', label: '後端', items: ['NestJS 12 + TypeScript', 'JWT', 'Swagger'] },
-      { icon: 'chest', label: '資料庫', items: ['PostgreSQL 16', 'Prisma 7'] },
-      { icon: 'check', label: '測試', items: ['Vitest', 'Supertest', 'Playwright', 'GitHub Actions'] },
-      { icon: 'flag', label: '部署', items: ['Vercel', 'Render', 'Supabase', 'Docker'] },
+      {
+        icon: 'nuxt',
+        label: '前端',
+        name: 'Nuxt 4',
+        items: {
+          樣式: 'Tailwind CSS 4',
+          圖表: 'Chart.js',
+          型別: 'openapi-typescript',
+          測試: 'Playwright',
+          部署: 'Vercel（dev、main 兩套）',
+        },
+      },
+      {
+        icon: 'nestjs',
+        label: '後端',
+        name: 'NestJS 12',
+        items: {
+          資料: 'Prisma 7、PostgreSQL 16',
+          登入: 'JWT、bcrypt、throttler',
+          驗證: 'class-validator＋DTO',
+          文件: 'Swagger（OpenAPI）',
+          日誌: 'nestjs-pino',
+          測試: 'Vitest＋Supertest',
+          部署: 'Docker、Render、Supabase',
+        },
+      },
+      {
+        icon: 'github',
+        label: '品質與協作',
+        name: 'GitHub',
+        items: {
+          'Lint／格式': 'oxlint、Prettier',
+          CI: 'GitHub Actions',
+          管理: 'GitHub Projects',
+        },
+      },
     ]),
+  },
+
+  {
+    section: '技術流程',
+    title: '系統架構',
+    body: architecture({
+      links: ['REST<br>JWT'],
+      groups: [
+        {
+          label: '前端',
+          boxes: [{ name: 'Nuxt 4', desc: 'SPA · Tailwind', host: 'Vercel' }],
+          notes: [
+            { title: '測試機 → 正式機', text: '同一個 Vercel 專案、兩個網址：PR 合併進 dev 就更新測試機；通過最小流程測試才合併進 main，更新正式機。' },
+          ],
+        },
+        {
+          label: '後端',
+          boxes: [
+            { label: 'API', name: 'NestJS 12', desc: 'Docker', host: 'Render' },
+            { label: '資料庫', name: 'PostgreSQL 16', host: 'Supabase' },
+          ],
+          links: ['Prisma<br>連線池'],
+          notes: [
+            {
+              title: '用 Prisma 存取資料庫',
+              text: '後端透過 Prisma（ORM）讀寫資料庫：依 schema 產生有型別的查詢，欄位寫錯就過不了型別檢查。',
+              modal: { button: '資料表關聯', ...ER_MODAL },
+            },
+            { title: '程式不綁平台', text: '資料庫位址、密碼都放在環境變數，不寫死在程式裡：本機連 Docker、線上連 Supabase，之後搬到 AWS 只要改設定。' },
+          ],
+        },
+      ],
+    }),
   },
 
   // ---------- 前端 Demo ----------
@@ -105,7 +173,7 @@ export const SLIDES = [
     title: 'shinn：開發的功能',
     github: 'py-www',
     body: devFeatures([
-      { name: '資料庫', text: '設計 7 張資料表；<br>用別人的帳戶記帳，資料庫會直接擋下' },
+      { name: '資料庫', text: '設計 7 張資料表；<br>用別人的帳戶記帳，資料庫會直接擋下', modal: { button: '資料表關聯', ...ER_MODAL } },
       { name: '登入', text: '登入後只看得到自己的資料；<br>密碼錯 5 次就鎖住，防止一直猜密碼' },
       { name: '新手問卷', text: '2 題算出財富自由目標；<br>填了存款，就直接建好第一個帳戶' },
       { name: '財富自由目標', text: '大目標拆成里程碑，<br>算出幾歲可以財富自由', link: ['目標頁', `${SITE}/goal`] },

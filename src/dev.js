@@ -1,18 +1,35 @@
+import { modalTrigger } from './modal.js'
+
+const BUTTON = 'btn btn-primary shrink-0 text-base 2xl:px-6 2xl:py-3 2xl:text-2xl'
+
 /**
- * 開發的功能，按一次「下一步」出現一張。
- * link 選填：[按鈕文字, 網址]，點了開新分頁；點完要 blur，不然切回來時按空白鍵不會翻頁
+ * 開發的功能，按一次「下一步」出現一張。卡片右上角可以放一顆按鈕，link 和 modal 選一個：
+ * link：[按鈕文字, 網址]，點了開新分頁；點完要 blur，不然切回來時按空白鍵不會翻頁
+ * modal：{ button, title, subtitle, body }，點了打開 Modal（modal.js 的 modalTrigger），不佔「下一步」
  */
-export const devFeatures = (list) => `
-<ul class="grid gap-4 md:grid-cols-2 lg:gap-5 2xl:gap-7">
-  ${list.map(({ name, text, link }) => `
+export const devFeatures = (list) => {
+  const dialogs = []
+  const cards = list.map(({ name, text, link, modal }) => {
+    let action = ''
+    if (link) action = `<a href="${link[1]}" target="_blank" rel="noopener" onclick="this.blur()" class="${BUTTON}">${link[0]} ↗</a>`
+    if (modal) {
+      const { button, dialog } = modalTrigger({ ...modal, className: BUTTON })
+      action = button
+      dialogs.push(dialog)
+    }
+    return `
   <li data-item class="card px-6 py-6 2xl:px-9 2xl:py-10">
     <div class="flex min-h-11 items-center justify-between gap-4 2xl:min-h-16">
       <p class="text-2xl leading-tight font-black lg:text-[32px] 2xl:text-[44px]">${name}</p>
-      ${link ? `<a href="${link[1]}" target="_blank" rel="noopener" onclick="this.blur()" class="btn btn-primary shrink-0 text-base 2xl:px-6 2xl:py-3 2xl:text-2xl">${link[0]} ↗</a>` : ''}
+      ${action}
     </div>
     <p class="mt-3 text-lg leading-relaxed font-bold text-ink-soft lg:text-xl 2xl:mt-5 2xl:text-[30px]">${text}</p>
-  </li>`).join('')}
-</ul>`
+  </li>`
+  })
+  return `
+<ul class="grid gap-4 md:grid-cols-2 lg:gap-5 2xl:gap-7">${cards.join('')}
+</ul>${dialogs.join('')}`
+}
 
 // 標籤顏色；要寫完整的 class 名稱，Tailwind 才掃得到
 const BADGE = { 困難: 'badge-red', 解決: 'badge-amber', 驗證: 'badge-green' }

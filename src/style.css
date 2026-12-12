@@ -24,7 +24,56 @@
   src: url("./fonts/silkscreen-700.woff2") format("woff2");
 }
 
+/*
+ * 分頁內容（data-panel）出現時，卡片一張接一張浮上來。
+ * 用 steps() 讓動作一格一格跳，配合像素風；main.js 拿掉 .invisible 的那一刻動畫才會開始。
+ */
+[data-panel]:not([data-modal], .invisible) > * {
+  animation: panel-in 240ms steps(4) both;
+}
+[data-panel]:not([data-modal], .invisible) > :nth-child(2) {
+  animation-delay: 90ms;
+}
+[data-panel]:not([data-modal], .invisible) > :nth-child(3) {
+  animation-delay: 180ms;
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+/* Modal（modal.js）：背景淡入，視窗浮上來 */
+[data-modal]:not(.invisible) > .modal-backdrop {
+  animation: fade-in 160ms steps(3) both;
+}
+[data-modal]:not(.invisible) > .modal-box {
+  animation: panel-in 240ms steps(4) both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-panel] > * {
+    animation: none !important;
+  }
+}
+
 @layer components {
+  /*
+   * 系統架構的說明卡片（tech.js 的 architecture()）：卡片寬度固定是整排的 1/3，
+   * 整組的中心對齊選到的框，超出左右邊界時改成貼齊邊界（clamp）。
+   * --arrow 箭頭欄寬、--gap 卡片間距寫在外層；--center 框的中心、--n 卡片張數寫在這一層。
+   */
+  .arch-panel {
+    --card: calc((100% - 2 * var(--gap)) / 3);
+    --width: calc(var(--n) * var(--card) + (var(--n) - 1) * var(--gap));
+    width: var(--width);
+    margin-left: clamp(0px, var(--center) - var(--width) / 2, 100% - var(--width));
+  }
+
   /* 翻頁按鈕：滑鼠停住一陣子（main.js 在 body 加 data-idle）就淡出，不干擾投影畫面 */
   .pager {
     @apply transition-opacity duration-300;
