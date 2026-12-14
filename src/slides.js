@@ -187,7 +187,7 @@ export const SLIDES = [
       {
         name: '重複帳單',
         steps: [
-          { tag: '困難', title: '有些規則，Prisma 寫不出來', text: '同一張重複帳單，<br>最多只能有一期還沒繳' },
+          { tag: '困難', title: '有些規則，Prisma 預設不支援', text: '同一張重複帳單，<br>最多只能有一期還沒繳' },
           { tag: '解決', title: '直接用 SQL 寫進資料庫', text: '就算程式寫錯，<br>資料庫也會擋下' },
           { tag: '驗證', title: '寫測試，故意存第二張待繳帳單', text: '資料庫必須拒絕，<br>測試才會通過' },
         ],
