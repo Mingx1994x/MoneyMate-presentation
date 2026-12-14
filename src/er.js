@@ -39,17 +39,21 @@ const T = Object.fromEntries(
 
 const busY = (T.users.bottom + LAYER[1]) / 2 // users 往下分給 accounts、transactions、bills 的橫線
 const bottomY = T.categories.bottom + 32 // accounts 繞到 bills 的最下面那條線
+const usersOut = T.users.firstRow + ROW * 2 // users 接到 categories 的線，從第三個欄位出來
+const categoriesIn = T.categories.firstRow + ROW // 接到 categories 的 user_id
+const toCategories = T.accounts.right + 35 // 這條線在 accounts 和 transactions 之間往下的 x
 const toBills = T.categories.top + 50 // categories 接到 bills 的橫線
 
 // 連線：points 是折線的點；labels 是 [x, y, 文字, 對齊]，標在靠近那張表的一端（1、N、0..1）
 const LINKS = [
-  { points: [[T.goals.right, T.goals.firstRow], [T.users.left, T.users.firstRow]], labels: [[T.goals.right + 10, T.goals.firstRow - 8, '1'], [T.users.left - 10, T.users.firstRow - 8, '1', 'end']] },
+  { points: [[T.goals.right, T.goals.firstRow], [T.users.left, T.users.firstRow]], labels: [[T.goals.right + 10, T.goals.firstRow - 8, '0..1'], [T.users.left - 10, T.users.firstRow - 8, '1', 'end']] },
   { points: [[T.users.right, T.users.firstRow], [T.loans.left, T.loans.firstRow]], labels: [[T.users.right + 10, T.users.firstRow - 8, '1'], [T.loans.left - 10, T.loans.firstRow - 8, 'N', 'end']] },
   { points: [[T.users.cx, T.users.bottom], [T.users.cx, LAYER[1]]], labels: [[T.users.cx + 10, T.users.bottom + 22, '1'], [T.transactions.cx + 10, LAYER[1] - 6, 'N']] },
   { points: [[T.accounts.cx, LAYER[1]], [T.accounts.cx, busY], [T.bills.cx, busY], [T.bills.cx, LAYER[1]]], labels: [[T.accounts.cx + 10, LAYER[1] - 6, 'N'], [T.bills.cx + 10, LAYER[1] - 6, 'N']] },
   { points: [[T.accounts.right, T.accounts.firstRow], [T.transactions.left, T.transactions.firstRow]], labels: [[T.accounts.right + 10, T.accounts.firstRow - 8, '1'], [T.transactions.left - 10, T.transactions.firstRow - 8, 'N', 'end']] },
-  { points: [[T.transactions.right, T.transactions.firstRow], [T.bills.left, T.bills.firstRow]], labels: [[T.transactions.right + 10, T.transactions.firstRow - 8, '0..1'], [T.bills.left - 10, T.bills.firstRow - 8, '1', 'end']] },
-  { points: [[T.transactions.cx, T.transactions.bottom], [T.categories.cx, T.categories.top]], labels: [[T.transactions.cx + 10, T.transactions.bottom + 22, 'N'], [T.categories.cx - 10, T.categories.top - 4, '1', 'end']] },
+  { points: [[T.transactions.right, T.transactions.firstRow], [T.bills.left, T.bills.firstRow]], labels: [[T.transactions.right + 10, T.transactions.firstRow - 8, '0..1'], [T.bills.left - 10, T.bills.firstRow - 8, '0..1', 'end']] },
+  { points: [[T.transactions.cx, T.transactions.bottom], [T.categories.cx, T.categories.top]], labels: [[T.transactions.cx + 10, T.transactions.bottom + 22, 'N'], [T.categories.cx - 10, T.categories.top - 4, '0..1', 'end']] },
+  { points: [[T.users.left, usersOut], [toCategories, usersOut], [toCategories, categoriesIn], [T.categories.left, categoriesIn]], labels: [[T.users.left - 10, usersOut - 8, '0..1', 'end'], [T.categories.left - 10, categoriesIn - 8, 'N', 'end']] },
   { points: [[T.categories.right, toBills], [T.bills.right - 200, toBills], [T.bills.right - 200, T.bills.bottom]], labels: [[T.categories.right + 10, toBills - 8, '1'], [T.bills.right - 190, T.bills.bottom + 22, 'N']] },
   { points: [[T.accounts.cx, T.accounts.bottom], [T.accounts.cx, bottomY], [T.bills.right - 100, bottomY], [T.bills.right - 100, T.bills.bottom]], labels: [[T.accounts.cx + 10, T.accounts.bottom + 22, '1'], [T.bills.right - 90, T.bills.bottom + 22, 'N']] },
 ]
