@@ -204,38 +204,38 @@ export const SLIDES = [
   },
   {
     section: '後端開發',
-    title: 'Aidd：開發的功能',
+    title: 'Aiden：開發的功能',
     github: 'aiddchen',
     body: devFeatures([
-      { name: '貸款', text: '填金額、利率、結清日，<br>自動算出月付和總利息', link: ['貸款頁', `${SITE}/loans`] },
-      { name: '帳單', text: '按一次繳費，自動記一筆支出，<br>並產生下一期', link: ['帳單頁', `${SITE}/bills`] },
-      { name: '後端骨架', text: '統一的錯誤格式、API 文件；<br>每個請求都有編號，出錯查得到', link: ['API 文件', 'https://moneymate-sclr.onrender.com/api/docs'] },
+      { name: '後端骨架', text: '共用的錯誤格式、驗證管線、<br>API 文件、日誌、dockerfile', link: ['API 文件', 'https://moneymate-sclr.onrender.com/api/docs'] },
       { name: '自動檢查與部署', text: 'PR 自動跑測試，沒通過不能合併；<br>合併之後自動部署', link: ['檢查紀錄', 'https://github.com/Mingx1994x/MoneyMate/actions'] },
+      { name: '帳單', text: '每月的固定帳單，<br>繳費自動記支出，並產生下一期', link: ['帳單頁', `${SITE}/bills`] },
+      { name: '貸款', text: '填金額、利率、結清日，<br>自動算出月付和總利息', link: ['貸款頁', `${SITE}/loans`] },
     ]),
   },
-  {
-    section: '後端開發',
-    title: 'Aidd：遇到的難點',
-    github: 'aiddchen',
-    body: difficulties([
-      {
-        name: '重複繳費',
-        steps: [
-          { tag: '困難', title: '同時按兩次繳費，會扣兩次錢？', text: '兩個請求都看到「還沒繳」，<br>就會重複扣款，多出一張下一期' },
-          { tag: '解決', title: '鎖住帳單，讓請求排隊', text: '後到的重新讀一次，<br>發現已經繳過就擋下' },
-          { tag: '驗證', title: '同時送兩個請求，跑 20 次', text: '每次都只成功一個，<br>只有一筆支出' },
-        ],
-      },
-      {
-        name: '貸款月付',
-        steps: [
-          { tag: '困難', title: '照規格做，使用者反而更麻煩', text: '規格要求修改貸款就重算月付，<br>每月更新餘額，自己改的月付會被蓋掉' },
-          { tag: '解決', title: '只有新增時自動算，修改不動月付', text: '想用新的金額，<br>再自己按「套用建議值」' },
-          { tag: '驗證', title: '用真實的使用情境走一遍', text: '再寫成測試：改餘額、利率、結清日，<br>月付都不會變' },
-        ],
-      },
-    ]),
-  },
+  // {
+  //   section: '後端開發',
+  //   title: 'Aidd：遇到的難點',
+  //   github: 'aiddchen',
+  //   body: difficulties([
+  //     {
+  //       name: '重複繳費',
+  //       steps: [
+  //         { tag: '困難', title: '同時按兩次繳費，會扣兩次錢？', text: '兩個請求都看到「還沒繳」，<br>就會重複扣款，多出一張下一期' },
+  //         { tag: '解決', title: '鎖住帳單，讓請求排隊', text: '後到的重新讀一次，<br>發現已經繳過就擋下' },
+  //         { tag: '驗證', title: '同時送兩個請求，跑 20 次', text: '每次都只成功一個，<br>只有一筆支出' },
+  //       ],
+  //     },
+  //     {
+  //       name: '貸款月付',
+  //       steps: [
+  //         { tag: '困難', title: '照規格做，使用者反而更麻煩', text: '規格要求修改貸款就重算月付，<br>每月更新餘額，自己改的月付會被蓋掉' },
+  //         { tag: '解決', title: '只有新增時自動算，修改不動月付', text: '想用新的金額，<br>再自己按「套用建議值」' },
+  //         { tag: '驗證', title: '用真實的使用情境走一遍', text: '再寫成測試：改餘額、利率、結清日，<br>月付都不會變' },
+  //       ],
+  //     },
+  //   ]),
+  // },
 
   // ---------- 結尾 ----------
   { section: '結尾', title: 'AI 協作與其他' },
