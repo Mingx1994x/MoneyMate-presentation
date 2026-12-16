@@ -31,13 +31,13 @@ export const SLIDES = [
   {
     section: '開場',
     title: '組員與分工',
-    // name 是 Discord ID；github 是 GitHub 帳號，頭像用 src/avatars/ 裡同名的圖
+    // name 是簡報上的稱呼，要和後面各頁標題的名字一樣（例如「Aiden：開發的功能」）；github 是 GitHub 帳號，頭像用 src/avatars/ 裡同名的圖
     body: team([
       { name: 'ya_meow', github: 'Mingx1994x', role: 'PM＋前端', work: ['進度與驗收', '首頁、問卷', '目標頁'] },
       { name: 'GianniW', github: 'Gianni1203', role: '前端', work: ['登入、帳戶、記帳', '帳單、貸款畫面', '共用元件'] },
       { name: 'Jason', github: 'Jasongood1', role: '後端・帳務核心', work: ['帳戶、分類、交易', 'Dashboard API', '交易列表頁'] },
       { name: 'shinn', github: 'py-www', role: '資料庫＋後端', work: ['資料表、示範資料', '登入、問卷、目標', '財富自由年齡'] },
-      { name: 'Aidd', github: 'aiddchen', role: '後端・平台', work: ['後端骨架、CI', '後端部署', '貸款、帳單'] },
+      { name: 'Aiden', github: 'aiddchen', role: '後端・平台', work: ['後端骨架、CI', '後端部署', '貸款、帳單'] },
     ]),
   },
   {
@@ -215,7 +215,7 @@ export const SLIDES = [
   },
   // {
   //   section: '後端開發',
-  //   title: 'Aidd：遇到的難點',
+  //   title: 'Aiden：遇到的難點',
   //   github: 'aiddchen',
   //   body: difficulties([
   //     {
