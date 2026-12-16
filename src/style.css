@@ -28,13 +28,13 @@
  * 分頁內容（data-panel）出現時，卡片一張接一張浮上來。
  * 用 steps() 讓動作一格一格跳，配合像素風；main.js 拿掉 .invisible 的那一刻動畫才會開始。
  */
-[data-panel]:not([data-modal], .invisible) > * {
+[data-panel]:not(.invisible) > * {
   animation: panel-in 240ms steps(4) both;
 }
-[data-panel]:not([data-modal], .invisible) > :nth-child(2) {
+[data-panel]:not(.invisible) > :nth-child(2) {
   animation-delay: 90ms;
 }
-[data-panel]:not([data-modal], .invisible) > :nth-child(3) {
+[data-panel]:not(.invisible) > :nth-child(3) {
   animation-delay: 180ms;
 }
 @keyframes panel-in {
@@ -82,6 +82,30 @@
     --width: calc(var(--n) * var(--card) + (var(--n) - 1) * var(--gap));
     width: var(--width);
     margin-left: clamp(0px, var(--center) - var(--width) / 2, 100% - var(--width));
+  }
+
+  /*
+   * 綠色的像素框：和 theme 的 .card-coin 對稱（淺色底＋深色邊），只用 theme 的顏色。
+   * 系統架構圖選到後端時的框與說明卡片（tech.js 的 TONES.green）。
+   */
+  .card-moss {
+    --card-bg: var(--color-mint);
+    --card-edge: var(--color-moss);
+    --card-inner: #f1fbee;
+  }
+
+  /*
+   * 系統架構圖的框（tech.js 的 architecture()，按鈕上有 .card-coin 或 .card-moss）：
+   * 選到時照原本的顏色填滿；沒選到時不填色、只留邊框；滑鼠移上去填一半的顏色，和選到時有差別。
+   */
+  .arch-box[aria-selected="false"] {
+    --card-bg: var(--color-parchment);
+  }
+  .arch-box.card-coin[aria-selected="false"]:hover {
+    --card-bg: color-mix(in srgb, var(--color-coin-soft) 50%, var(--color-parchment));
+  }
+  .arch-box.card-moss[aria-selected="false"]:hover {
+    --card-bg: color-mix(in srgb, var(--color-mint) 50%, var(--color-parchment));
   }
 
   /* 翻頁按鈕：滑鼠停住一陣子（main.js 在 body 加 data-idle）就淡出，不干擾投影畫面 */

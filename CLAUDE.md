@@ -32,7 +32,7 @@ Money Mate 成果發表（2026/12/18）用的互動式簡報。發表時邊講�
 │   ├── cover.js        # 封面、Demo 頁
 │   ├── team.js         # 組員卡片
 │   ├── product.js      # 產品的難點、功能卡片
-│   ├── tech.js         # 使用的技術、系統架構
+│   ├── tech.js         # 使用的技術、系統架構圖
 │   ├── modal.js        # Modal（蓋住整個畫面的視窗）
 │   ├── er.js           # 資料表關聯圖（ER 圖），照產品 repo 的 schema.prisma
 │   ├── dev.js          # 開發的功能、遇到的難點
@@ -89,11 +89,10 @@ npm run build     # 產生 dist/index.html
 - 每頁的文字和講者備註都寫在 `src/slides.js`，組員只改這裡，不用碰版面。
 - 按「下一步」的兩種方式（`main.js`），一頁用其中一種：
   - 逐條出現：加上 `data-item` 的元素，按一次出現一個，全部出現後才翻頁。
-  - 分頁：第 n 步只顯示 `data-panel` 含 n 的內容，`data-tab` 含 n 的按鈕標成選到（`aria-selected`，再加上 `data-selected-class` 寫的 class）。值可以是好幾步，用空白隔開，例如 `data-tab="2 3"`。按鈕加 `data-show="n"`，點了就切到第 n 步。例如系統架構（`tech.js` 的 `architecture()`）。
+  - 分頁：第 n 步只顯示 `data-panel` 含 n 的內容，`data-tab` 含 n 的按鈕標成選到（`aria-selected`，再加上 `data-selected-class` 寫的 class）。值可以是好幾步，用空白隔開，例如 `data-tab="2 3"`。按鈕加 `data-show="n"`，點了就切到第 n 步。例如從本機開發到上線（`tech.js` 的 `architecture()`）。
 - 依序入場（不佔「下一步」）：容器加 `.stagger`，子元素用 `style="--i: n"` 標順序，翻到這頁就一個接一個浮上來，前一個跑到一半下一個接著出來（`style.css`）。例如組員卡片（`team.js`）、我們想解決的難點、我們對產品的想像與規劃（`product.js` 的 `problems()`、`features()`）。容器再加 `data-item` 的話，改成按一次「下一步」才整組入場。
-- Modal（`modal.js`）有兩種開法，都可以用按鈕、點背景、Esc 關掉；Esc 在有 Modal 開著時只關 Modal，沒有才切換總覽：
-  - 分頁的一步：打開是某一步，關掉回到另一步，按「下一步」會打開。例如系統架構的資料表關聯。
-  - 用按鈕打開（`modalTrigger`）：不佔「下一步」，開著時按翻頁鍵只會關掉 Modal。例如 shinn「開發的功能」的資料庫卡片。
+- Modal（`modal.js` 的 `modalTrigger`）用按鈕打開，不佔「下一步」；可以用按鈕、點背景、Esc 關掉，開著時按翻頁鍵只會關掉 Modal。Esc 在有 Modal 開著時只關 Modal，沒有才切換總覽。例如 shinn「開發的功能」的資料庫卡片（資料表關聯由 shinn 介紹，從本機開發到上線頁不放）。
+  - 不要把 Modal 做成「下一步」的一步：它蓋住翻頁按鈕，用滑鼠只能先關掉，關掉後不管回到哪一步，往另一個方向翻都會再打開它，一直繞圈。
 - 講者備註的做法待決定（按鍵切換顯示，或另開一個同步翻頁的視窗）。
 - 互動小工具候選（待確認）：問卷 → 目標 → 里程碑、「一句下一步」的判斷順序、財富自由年齡的逐年模擬。
 - 計算一律照 PRD 第十五節，結果要和網站一致。寫之前先對照產品 repo 的 `backend/src/modules/goals/goal-progress.ts`、`backend/src/modules/goals/fire-age.ts`、`backend/src/modules/dashboard/next-step.ts`。驗算案例：40 歲、年支出 60 萬、年儲蓄 60 萬、現在資產 500 萬 → 51 歲（PRD 15.7）。

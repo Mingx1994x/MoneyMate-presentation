@@ -17,13 +17,10 @@ import { team } from './team.js'
 import { erDiagram } from './er.js'
 import { architecture, techStack } from './tech.js'
 
-// 資料表關聯圖的 Modal：系統架構的「後端」和 shinn 的「資料庫」都用這一份
-const ER_MODAL = { title: '資料表關聯', subtitle: '7 張資料表 · 每張業務資料表都有 user_id', body: erDiagram() }
-
 // 正式機
 const SITE = 'https://money-mate-tan.vercel.app'
 
-export const SECTIONS = ['開場', '技術流程', '前端 Demo', '後端開發', '結尾']
+export const SECTIONS = ['開場', '技術架構', '前端 Demo', '後端開發', '結尾']
 
 export const SLIDES = [
   // ---------- 開場 ----------
@@ -65,9 +62,9 @@ export const SLIDES = [
     }),
   },
 
-  // ---------- 技術流程 ----------
+  // ---------- 技術架構 ----------
   {
-    section: '技術流程',
+    section: '技術架構',
     title: '使用的技術',
     body: techStack([
       {
@@ -110,8 +107,10 @@ export const SLIDES = [
   },
 
   {
-    section: '技術流程',
-    title: '系統架構',
+    section: '技術架構',
+    title: '從本機開發到上線',
+    // 主軸：本機怎麼開發 → 線上怎麼部署 → 為什麼這樣選（產品 repo docs/decisions.md 的 D-A-002、D-A-003）
+    // 口述不放卡片：原本開會只能分享畫面、為什麼不用每個 PR 的預覽網址（CORS）、Supabase 的連線池與直連
     body: architecture({
       links: ['REST<br>JWT'],
       groups: [
@@ -119,7 +118,7 @@ export const SLIDES = [
           label: '前端',
           boxes: [{ name: 'Nuxt 4', desc: 'SPA · Tailwind', host: 'Vercel' }],
           notes: [
-            { title: '測試機 → 正式機', text: '同一個 Vercel 專案、兩個網址：PR 合併進 dev 就更新測試機；通過最小流程測試才合併進 main，更新正式機。' },
+            { title: '測試機 → 正式機', text: '同一個 Vercel 專案、兩個網址：<br>PR 合併進 dev 就更新測試機；<br>驗收通過才合併進 main，更新正式機。' },
           ],
         },
         {
@@ -129,13 +128,11 @@ export const SLIDES = [
             { label: '資料庫', name: 'PostgreSQL 16', host: 'Supabase' },
           ],
           links: ['Prisma<br>連線池'],
+          pointer: 0.25, // ▼ 指在後端框的前 1/4
+          tone: 'green', // 選到時框、▼、說明卡片都是綠色（前端沒寫，用預設的黃色）
           notes: [
-            {
-              title: '用 Prisma 存取資料庫',
-              text: '後端透過 Prisma（ORM）讀寫資料庫：依 schema 產生有型別的查詢，欄位寫錯就過不了型別檢查。',
-              modal: { button: '資料表關聯', ...ER_MODAL },
-            },
-            { title: '程式不綁平台', text: '資料庫位址、密碼都放在環境變數，不寫死在程式裡：本機連 Docker、線上連 Supabase，之後搬到 AWS 只要改設定。' },
+            { title: '本機：Docker 跑資料庫', text: '本機用 docker compose up 跑 PostgreSQL 16；本機開發和線上用不同資料庫，在本機怎麼測都不會弄髒線上資料。' },
+            { title: '線上：打包成 Docker 映像檔', text: '部署到 Render，啟動時自動套用 migration；設定都放環境變數，之後搬到 AWS 只要改設定。' },
           ],
         },
       ],
@@ -173,7 +170,12 @@ export const SLIDES = [
     title: 'shinn：開發的功能',
     github: 'py-www',
     body: devFeatures([
-      { name: '資料庫', text: '設計 7 張資料表；<br>用別人的帳戶記帳，資料庫會直接擋下', modal: { button: '資料表關聯', ...ER_MODAL } },
+      {
+        name: '資料庫',
+        text: '設計 7 張資料表；<br>用別人的帳戶記帳，資料庫會直接擋下',
+        // 資料表關聯圖（ER 圖）只在這裡由 shinn 介紹，從本機開發到上線頁不放
+        modal: { button: '資料表關聯', title: '資料表關聯', subtitle: '7 張資料表 · 每張業務資料表都有 user_id', body: erDiagram() },
+      },
       { name: '登入', text: '登入後只看得到自己的資料；<br>密碼錯 5 次就鎖住，防止一直猜密碼' },
       { name: '新手問卷', text: '2 題算出財富自由目標；<br>填了存款，就直接建好第一個帳戶' },
       { name: '財富自由目標', text: '大目標拆成里程碑，<br>算出幾歲可以財富自由', link: ['目標頁', `${SITE}/goal`] },
