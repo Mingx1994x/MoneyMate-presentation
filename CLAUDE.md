@@ -90,6 +90,7 @@ npm run build     # 產生 dist/index.html
 - 按「下一步」的兩種方式（`main.js`），一頁用其中一種：
   - 逐條出現：加上 `data-item` 的元素，按一次出現一個，全部出現後才翻頁。
   - 分頁：第 n 步只顯示 `data-panel` 含 n 的內容，`data-tab` 含 n 的按鈕標成選到（`aria-selected`，再加上 `data-selected-class` 寫的 class）。值可以是好幾步，用空白隔開，例如 `data-tab="2 3"`。按鈕加 `data-show="n"`，點了就切到第 n 步。例如系統架構（`tech.js` 的 `architecture()`）。
+- 依序入場（不佔「下一步」）：容器加 `.stagger`，子元素用 `style="--i: n"` 標順序，翻到這頁就一個接一個浮上來，前一個跑到一半下一個接著出來（`style.css`）。例如組員卡片（`team.js`）、我們想解決的難點、我們對產品的想像與規劃（`product.js` 的 `problems()`、`features()`）。容器再加 `data-item` 的話，改成按一次「下一步」才整組入場。
 - Modal（`modal.js`）有兩種開法，都可以用按鈕、點背景、Esc 關掉；Esc 在有 Modal 開著時只關 Modal，沒有才切換總覽：
   - 分頁的一步：打開是某一步，關掉回到另一步，按「下一步」會打開。例如系統架構的資料表關聯。
   - 用按鈕打開（`modalTrigger`）：不佔「下一步」，開著時按翻頁鍵只會關掉 Modal。例如 shinn「開發的功能」的資料庫卡片。

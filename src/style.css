@@ -43,6 +43,15 @@
     translate: 0 16px;
   }
 }
+/*
+ * 依序入場：.stagger 的子元素一個接一個浮上來，前一個跑到一半，下一個接著出來。
+ * 子元素用 style="--i: 0"、"--i: 1"… 標順序。翻到這頁就開始；.stagger 本身加上 data-item 的話，改成按一次「下一步」才整組入場。
+ * 例如組員卡片（team.js 的 team()）、難點和產品規劃（product.js 的 problems()、features()），都是翻到這頁就開始。
+ */
+.stagger:not(.invisible) > * {
+  animation: panel-in 400ms steps(5) both;
+  animation-delay: calc(var(--i, 0) * 200ms);
+}
 /* Modal（modal.js）：背景淡入，視窗浮上來 */
 [data-modal]:not(.invisible) > .modal-backdrop {
   animation: fade-in 160ms steps(3) both;
@@ -56,7 +65,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-panel] > * {
+  [data-panel] > *,
+  .stagger > * {
     animation: none !important;
   }
 }
