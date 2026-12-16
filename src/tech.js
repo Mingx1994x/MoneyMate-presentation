@@ -32,11 +32,12 @@ const ARROW =
   '<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" class="h-6 w-6 2xl:h-8 2xl:w-8"><path fill="currentColor" d="M4 0h1v1h-1z M4 1h2v1h-2z M4 2h3v1h-3z M0 3h8v1h-8z M0 4h8v1h-8z M4 5h3v1h-3z M4 6h2v1h-2z M4 7h1v1h-1z"/></svg>'
 
 // 框的顏色：框、▼、說明卡片用同一色。沒選到的框只留邊框、不填色（style.css 的 .arch-box）
-// 框裡的元件也跟著框的顏色：inner 是內框線（綠色框維持 .card 預設的淺綠 mint-line），badge 是部署平台的標籤
+// 框裡的元件也跟著框的顏色：inner 是內框線（綠色框維持 .card 預設的淺綠 mint-line），
+// label 是元件上面的小標（和同色標籤的字同色），badge 是部署平台的標籤
 // 要寫完整的 class 名稱，Tailwind 才掃得到
 const TONES = {
-  yellow: { card: 'card-coin', pointer: 'text-coin-deep', inner: '[--card-inner:var(--color-coin)]', badge: 'badge-amber' },
-  green: { card: 'card-moss', pointer: 'text-moss', inner: '', badge: 'badge-green' }, // card-moss 在 style.css
+  yellow: { card: 'card-coin', pointer: 'text-coin-deep', inner: '[--card-inner:var(--color-coin)]', label: 'text-amber-800', badge: 'badge-amber' },
+  green: { card: 'card-moss', pointer: 'text-moss', inner: '', label: 'text-moss', badge: 'badge-green' }, // card-moss 在 style.css
 }
 const toneOf = (group) => TONES[group.tone ?? 'yellow']
 
@@ -44,9 +45,9 @@ const toneOf = (group) => TONES[group.tone ?? 'yellow']
 const pointer = (at, color) =>
   `<svg viewBox="0 0 7 4" shape-rendering="crispEdges" aria-hidden="true" style="left: ${at * 100}%" class="absolute top-full mt-1.5 hidden h-3 w-[21px] -translate-x-1/2 ${color} peer-aria-selected:block 2xl:mt-3 2xl:h-4 2xl:w-7"><path fill="currentColor" d="M0 0h7v1h-7z M1 1h5v1h-5z M2 2h3v1h-3z M3 3h1v1h-1z"/></svg>`
 
-// 箭頭和下面的字，元件之間、框之間都用這個；框之間（例如前端 → 後端）用紅色，框裡的元件之間用綠色
-const arrow = (label, color = 'text-moss') => `
-    <span class="flex w-(--arrow) shrink-0 flex-col items-center justify-center gap-1.5 ${color} 2xl:gap-3">
+// 箭頭和下面的字，元件之間、框之間都用這個；紅色，和黃、綠兩種框的顏色分開
+const arrow = (label) => `
+    <span class="flex w-(--arrow) shrink-0 flex-col items-center justify-center gap-1.5 text-tomato 2xl:gap-3">
       ${ARROW}
       <span class="text-center text-sm leading-tight font-black 2xl:text-xl">${label}</span>
     </span>`
@@ -54,7 +55,7 @@ const arrow = (label, color = 'text-moss') => `
 // 框裡的一個元件（不能點，點的是外面的框）；tone 是所在框的顏色（TONES）
 const box = ({ label, name, desc, host }, tone) => `
       <span class="card ${tone.inner} flex min-w-0 flex-1 flex-col px-4 py-2.5 2xl:px-6 2xl:py-6">
-        ${label ? `<span class="mb-1 text-sm font-black text-moss 2xl:mb-2 2xl:text-xl">${label}</span>` : ''}
+        ${label ? `<span class="mb-1 text-sm font-black ${tone.label} 2xl:mb-2 2xl:text-xl">${label}</span>` : ''}
         <span class="text-2xl leading-tight font-black 2xl:text-[36px]">${name}</span>
         ${desc ? `<span class="mt-1 text-base leading-snug font-bold text-ink-soft 2xl:mt-2 2xl:text-2xl">${list(desc, ' · ')}</span>` : ''}
         ${host ? `<span class="mt-auto pt-2 2xl:pt-5"><span class="badge ${tone.badge} text-sm 2xl:px-3 2xl:py-1 2xl:text-xl">${host}</span></span>` : ''}
@@ -88,7 +89,7 @@ export const architecture = ({ groups, links }) => {
 <div class="space-y-5 [--arrow:3.5rem] [--gap:1rem] lg:[--gap:1.25rem] 2xl:space-y-10 2xl:[--arrow:5rem] 2xl:[--gap:2rem]">
   <div role="tablist" class="flex items-stretch">
     ${groups.map((group, i) => `
-    ${i > 0 ? arrow(links[i - 1], 'text-tomato') : ''}
+    ${i > 0 ? arrow(links[i - 1]) : ''}
     <div class="relative flex min-w-0" style="flex: ${group.boxes.length} 1 0%">
       <button type="button" role="tab" data-tab="${i}" data-show="${i}"
         class="arch-box peer card ${toneOf(group).card} flex w-full cursor-pointer flex-col gap-1.5 px-3 pt-1.5 pb-2.5 text-left 2xl:gap-3 2xl:px-5 2xl:pt-3 2xl:pb-5">

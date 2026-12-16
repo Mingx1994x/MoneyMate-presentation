@@ -116,7 +116,7 @@ export const SLIDES = [
       groups: [
         {
           label: '前端',
-          boxes: [{ name: 'Nuxt 4', desc: 'SPA · Tailwind', host: 'Vercel' }],
+          boxes: [{ label: '網站', name: 'Nuxt 4', host: 'Vercel' }],
           notes: [
             { title: '測試機 → 正式機', text: '同一個 Vercel 專案、兩個網址：<br>PR 合併進 dev 就更新測試機；<br>驗收通過才合併進 main，更新正式機。' },
           ],
