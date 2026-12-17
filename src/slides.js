@@ -246,9 +246,10 @@ export const SLIDES = [
     title: 'AI 協作',
     github: 'aiddchen',
     body: devFeatures([
+      { name: 'CLAUDE.md', text: '約定協作規則'},
+      { name: 'skill', text: '增加重複性工作效率'},
       { name: 'SDD', text: '規格包含整合測試與驗收條件' },
       { name: 'subagents', text: '賦予不同的檢查目標<br>用獨立視角找問題'},
-      { name: 'skill', text: '增加重複性工作效率'},
     ]),
   },
 ]
