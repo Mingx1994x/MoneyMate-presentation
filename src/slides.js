@@ -215,41 +215,16 @@ export const SLIDES = [
       { name: '貸款', text: '填金額、利率、結清日，<br>自動算出月付和總利息', link: ['貸款頁', `${SITE}/loans`] },
     ]),
   },
-  // {
-  //   section: '後端開發',
-  //   title: 'Aiden：遇到的難點',
-  //   github: 'aiddchen',
-  //   body: difficulties([
-  //     {
-  //       name: '重複繳費',
-  //       steps: [
-  //         { tag: '困難', title: '同時按兩次繳費，會扣兩次錢？', text: '兩個請求都看到「還沒繳」，<br>就會重複扣款，多出一張下一期' },
-  //         { tag: '解決', title: '鎖住帳單，讓請求排隊', text: '後到的重新讀一次，<br>發現已經繳過就擋下' },
-  //         { tag: '驗證', title: '同時送兩個請求，跑 20 次', text: '每次都只成功一個，<br>只有一筆支出' },
-  //       ],
-  //     },
-  //     {
-  //       name: '貸款月付',
-  //       steps: [
-  //         { tag: '困難', title: '照規格做，使用者反而更麻煩', text: '規格要求修改貸款就重算月付，<br>每月更新餘額，自己改的月付會被蓋掉' },
-  //         { tag: '解決', title: '只有新增時自動算，修改不動月付', text: '想用新的金額，<br>再自己按「套用建議值」' },
-  //         { tag: '驗證', title: '用真實的使用情境走一遍', text: '再寫成測試：改餘額、利率、結清日，<br>月付都不會變' },
-  //       ],
-  //     },
-  //   ]),
-  // },
 
   // ---------- 結尾 ----------
-  { section: '結尾', title: 'AI 協作與其他' },
-    {
+  {
     section: '結尾',
     title: 'AI 協作',
-    github: 'aiddchen',
-    body: devFeatures([
-      { name: 'CLAUDE.md', text: '約定協作規則'},
-      { name: 'skill', text: '增加重複性工作效率'},
-      { name: 'SDD', text: '規格包含整合測試與驗收條件' },
-      { name: 'subagents', text: '賦予不同的檢查目標<br>用獨立視角找問題'},
+    body: difficulty([
+      { tag: '', title: 'CLAUDE.md', text: '約定協作規則' },
+      { tag: '', title: 'skill', text: '組內共用 commit skill，統一書寫格式' },
+      { tag: '', title: '會議機器人', text: '開會時請機器人錄音，自動整理成會議記錄' },
     ]),
   },
+  { section: '結尾', title: '謝謝大家' },
 ]
