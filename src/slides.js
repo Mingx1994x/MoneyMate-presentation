@@ -140,22 +140,22 @@ export const SLIDES = [
   },
 
   // ---------- 後端開發（D）----------
-  {
-    section: '後端開發',
-    title: 'shinn：開發的功能',
-    github: 'py-www',
-    body: devFeatures([
-      {
-        name: '資料庫',
-        text: '設計 7 張資料表；<br>用別人的帳戶記帳，資料庫會直接擋下',
-        // 資料表關聯圖（ER 圖）只在這裡由 shinn 介紹，從本機開發到上線頁不放
-        modal: { button: '資料表關聯', title: '資料表關聯', subtitle: '7 張資料表 · 每張業務資料表都有 user_id', body: erDiagram() },
-      },
-      { name: '登入', text: '登入後只看得到自己的資料；<br>密碼錯 5 次就鎖住，防止一直猜密碼' },
-      { name: '新手問卷', text: '2 題算出財富自由目標；<br>填了存款，就直接建好第一個帳戶' },
-      { name: '財富自由目標', text: '大目標拆成里程碑，<br>算出幾歲可以財富自由', link: ['目標頁', `${SITE}/goal`] },
-    ]),
-  },
+  // {
+  //   section: '後端開發',
+  //   title: 'shinn：開發的功能',
+  //   github: 'py-www',
+  //   body: devFeatures([
+  //     {
+  //       name: '資料庫',
+  //       text: '設計 7 張資料表；<br>用別人的帳戶記帳，資料庫會直接擋下',
+  //       // 資料表關聯圖（ER 圖）只在這裡由 shinn 介紹，從本機開發到上線頁不放
+  //       modal: { button: '資料表關聯', title: '資料表關聯', subtitle: '7 張資料表 · 每張業務資料表都有 user_id', body: erDiagram() },
+  //     },
+  //     { name: '登入', text: '登入後只看得到自己的資料；<br>密碼錯 5 次就鎖住，防止一直猜密碼' },
+  //     { name: '新手問卷', text: '2 題算出財富自由目標；<br>填了存款，就直接建好第一個帳戶' },
+  //     { name: '財富自由目標', text: '大目標拆成里程碑，<br>算出幾歲可以財富自由', link: ['目標頁', `${SITE}/goal`] },
+  //   ]),
+  // },
   {
     section: '後端開發',
     title: 'shinn：遇到的難點',
