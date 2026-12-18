@@ -139,32 +139,7 @@ export const SLIDES = [
     }),
   },
 
-  // ---------- 前端 Demo ----------
-  { section: '前端 Demo', title: '前端 Demo', full: demo(SITE) },
-
-  // ---------- 後端開發（C、D、E）----------
-  // 每人先講開發的功能（按鈕連到網站對應的頁面），再講遇到的難點
-  {
-    section: '後端開發',
-    title: 'Jason：開發的功能',
-    github: 'Jasongood1',
-    body: devFeatures([
-      { name: '帳戶', text: '只存初始餘額，餘額由交易即時算；<br>全站共用同一套計算', link: ['帳戶頁', `${SITE}/accounts`] },
-      { name: '記帳與交易', text: '收入、支出、轉帳；<br>繳卡費算轉帳，不會重複算支出', link: ['交易頁', `${SITE}/transactions`] },
-      { name: '總覽：使用者提醒', text: '一打開總覽，<br>就看到現在最要緊的一件事', link: ['總覽', SITE] },
-      { name: '總覽：月收支趨勢', text: '算出最近 6 個月，<br>每個月的收入和支出與相關報表', link: ['總覽', SITE] },
-    ]),
-  },
-  {
-    section: '後端開發',
-    title: 'Jason：遇到的難點',
-    github: 'Jasongood1',
-    body: difficulty([
-      { tag: '困難', title: '停用帳戶和繳費同時發生', text: '停用時讀到餘額是 0，支出才寫進去：帳戶停用了，餘額卻是 −100' },
-      { tag: '解決', title: '用資料庫的鎖，讓兩邊排隊', text: '先到的先做，後到的重新檢查，不符合條件就擋下' },
-      { tag: '驗證', title: '故意拿掉鎖，測試必須失敗', text: '7 種會改到餘額的操作，每種都和停用同時送 20 次' },
-    ]),
-  },
+  // ---------- 後端開發（D）----------
   {
     section: '後端開發',
     title: 'shinn：開發的功能',
@@ -204,6 +179,72 @@ export const SLIDES = [
       },
     ]),
   },
+
+  // ---------- 前端 Demo ----------
+  { section: '前端 Demo', title: '前端 Demo', full: demo(SITE) },
+
+  // ---------- 後端開發（C、E）----------
+  // 每人先講開發的功能（按鈕連到網站對應的頁面），再講遇到的難點
+  {
+    section: '後端開發',
+    title: 'Jason：開發的功能',
+    github: 'Jasongood1',
+    body: devFeatures([
+      { name: '帳戶', text: '只存初始餘額，餘額由交易即時算；<br>全站共用同一套計算', link: ['帳戶頁', `${SITE}/accounts`] },
+      { name: '記帳與交易', text: '收入、支出、轉帳；<br>繳卡費算轉帳，不會重複算支出', link: ['交易頁', `${SITE}/transactions`] },
+      { name: '總覽：使用者提醒', text: '一打開總覽，<br>就看到現在最要緊的一件事', link: ['總覽', SITE] },
+      { name: '總覽：月收支趨勢', text: '算出最近 6 個月，<br>每個月的收入和支出與相關報表', link: ['總覽', SITE] },
+    ]),
+  },
+  {
+    section: '後端開發',
+    title: 'Jason：遇到的難點',
+    github: 'Jasongood1',
+    body: difficulty([
+      { tag: '困難', title: '停用帳戶和繳費同時發生', text: '停用時讀到餘額是 0，支出才寫進去：帳戶停用了，餘額卻是 −100' },
+      { tag: '解決', title: '用資料庫的鎖，讓兩邊排隊', text: '先到的先做，後到的重新檢查，不符合條件就擋下' },
+      { tag: '驗證', title: '故意拿掉鎖，測試必須失敗', text: '7 種會改到餘額的操作，每種都和停用同時送 20 次' },
+    ]),
+  },
+  // {
+  //   section: '後端開發',
+  //   title: 'shinn：開發的功能',
+  //   github: 'py-www',
+  //   body: devFeatures([
+  //     {
+  //       name: '資料庫',
+  //       text: '設計 7 張資料表；<br>用別人的帳戶記帳，資料庫會直接擋下',
+  //       // 資料表關聯圖（ER 圖）只在這裡由 shinn 介紹，從本機開發到上線頁不放
+  //       modal: { button: '資料表關聯', title: '資料表關聯', subtitle: '7 張資料表 · 每張業務資料表都有 user_id', body: erDiagram() },
+  //     },
+  //     { name: '登入', text: '登入後只看得到自己的資料；<br>密碼錯 5 次就鎖住，防止一直猜密碼' },
+  //     { name: '新手問卷', text: '2 題算出財富自由目標；<br>填了存款，就直接建好第一個帳戶' },
+  //     { name: '財富自由目標', text: '大目標拆成里程碑，<br>算出幾歲可以財富自由', link: ['目標頁', `${SITE}/goal`] },
+  //   ]),
+  // },
+  // {
+  //   section: '後端開發',
+  //   title: 'shinn：遇到的難點',
+  //   github: 'py-www',
+  //   body: difficulties([
+  //     {
+  //       name: '重複帳單',
+  //       steps: [
+  //         { tag: '困難', title: '有些規則，Prisma 預設不支援', text: '同一張重複帳單，<br>最多只能有一期還沒繳' },
+  //         { tag: '解決', title: '直接用 SQL 寫進資料庫', text: '就算程式寫錯，<br>資料庫也會擋下' },
+  //         { tag: '驗證', title: '寫測試，故意存第二張待繳帳單', text: '資料庫必須拒絕，<br>測試才會通過' },
+  //       ],
+  //     },
+  //     {
+  //       name: '登入鎖定',
+  //       steps: [
+  //         { tag: '困難', title: '同時送 10 次，就能繞過登入鎖定', text: '一次一次試都正常，<br>同時送 10 次錯的密碼，有 9 次沒被擋' },
+  //         { tag: '解決', title: '先記失敗，再比對密碼', text: '原本比對完才記一次失敗，<br>同時進來的請求就從這個空檔溜過去' },
+  //         { tag: '驗證', title: '加一個同時送 10 次的測試', text: '一次只送一個請求的測試，<br>抓不到這種問題' },
+  //       ],
+  //     },
+  //   ]),
+  // },
   {
     section: '後端開發',
     title: 'Aiden：開發的功能',
